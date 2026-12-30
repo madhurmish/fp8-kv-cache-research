@@ -1,0 +1,31 @@
+{
+  "verified_date_utc": "2026-12-26T14:54:54.446209+00:00",
+  "passed": true,
+  "summary": {
+    "record_count": 4358,
+    "total_token_count": 298939,
+    "num_windows": 145,
+    "total_scored_tokens": 298938,
+    "expected_scored_tokens": 298938
+  },
+  "checks": {
+    "original_test_file_exists": true,
+    "prepared_text_file_exists": true,
+    "prepared_windows_file_exists": true,
+    "metadata_file_exists": true,
+    "prepared_text_matches_original": true,
+    "at_least_one_window": true,
+    "no_window_exceeds_max_length": true,
+    "no_window_empty_or_single_token": true,
+    "window_ids_consecutive": true,
+    "window_start_end_valid": true,
+    "windows_expected_overlap": true,
+    "score_start_correct": true,
+    "scored_tokens_matches_window": true,
+    "all_token_ids_integers": true,
+    "all_token_ids_non_negative": true,
+    "total_scored_equals_total_tokens_minus_1": true,
+    "metadata_matches_actual_files": true
+  },
+  "errors": []
+}

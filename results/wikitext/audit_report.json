@@ -1,0 +1,96 @@
+{
+  "audit_date_utc": "2026-12-26T14:54:46.104922+00:00",
+  "source_file": "test_original.jsonl",
+  "total_records": 4358,
+  "non_empty_records": 2891,
+  "empty_records": 1467,
+  "whitespace_only_non_empty_records": 0,
+  "total_record_characters": 1285622,
+  "reconstructed_text_characters": 1289979,
+  "all_records_have_text_field": true,
+  "all_text_values_are_strings": true,
+  "reconstructed_text_sha256": "aca2f46735043bcfd0a44eca981d04627b9cdf74c4c9a04bf0856d04066f58fc",
+  "examples": {
+    "beginning": [
+      {
+        "index": 0,
+        "length": 0,
+        "preview": "''"
+      },
+      {
+        "index": 1,
+        "length": 21,
+        "preview": "' = Robert Boulter = \\n'"
+      },
+      {
+        "index": 2,
+        "length": 0,
+        "preview": "''"
+      },
+      {
+        "index": 3,
+        "length": 859,
+        "preview": "' Robert Boulter is an English film , television and theatre actor . He had a guest @-@ starring role on the television s...'"
+      },
+      {
+        "index": 4,
+        "length": 861,
+        "preview": "' In 2006 , Boulter starred alongside Whishaw in the play Citizenship written by Mark Ravenhill . He appeared on a 2006 e...'"
+      }
+    ],
+    "middle": [
+      {
+        "index": 2177,
+        "length": 1554,
+        "preview": "' Elsewhere , barmaid Clara Oswin Oswald investigates a disturbance outside the tavern she works at and finds the Doctor ...'"
+      },
+      {
+        "index": 2178,
+        "length": 1209,
+        "preview": "' Acting on a tip from Strax , the Doctor visits the Great Intelligence Institute posing as Sherlock Holmes . He confront...'"
+      },
+      {
+        "index": 2179,
+        "length": 1775,
+        "preview": "\" The Doctor picks up Clara and takes her back to Latimer 's mansion , placing her under medical care of Strax . He colle...\""
+      },
+      {
+        "index": 2180,
+        "length": 0,
+        "preview": "''"
+      },
+      {
+        "index": 2181,
+        "length": 25,
+        "preview": "' = = = Continuity = = = \\n'"
+      }
+    ],
+    "end": [
+      {
+        "index": 4353,
+        "length": 0,
+        "preview": "''"
+      },
+      {
+        "index": 4354,
+        "length": 791,
+        "preview": "' In the decades since its release , The Hustler has cemented its reputation as a classic . Roger Ebert , echoing earlier...'"
+      },
+      {
+        "index": 4355,
+        "length": 866,
+        "preview": "' Paul Newman reprised his role as Fast Eddie Felson in the 1986 film The Color of Money , for which he won the Academy A...'"
+      },
+      {
+        "index": 4356,
+        "length": 1059,
+        "preview": "' The Hustler is credited with sparking a resurgence in the popularity of pool in the United States , which had been on t...'"
+      },
+      {
+        "index": 4357,
+        "length": 0,
+        "preview": "''"
+      }
+    ]
+  }
+}

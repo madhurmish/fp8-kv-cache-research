@@ -1,0 +1,19 @@
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs
+logs/*.log
+
+# Large downloaded/generated dataset files (keep metadata and small reports)
+datasets/wikitext/test_original.jsonl
+datasets/wikitext/qwen2.5-7b/test_text.txt
+datasets/wikitext/qwen2.5-7b/test_windows.jsonl
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/

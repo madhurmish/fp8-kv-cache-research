@@ -1,0 +1,25 @@
+{
+  "dataset_repository": "Salesforce/wikitext",
+  "configuration": "wikitext-2-raw-v1",
+  "split": "test",
+  "tokenizer_id": "Qwen/Qwen2.5-7B-Instruct",
+  "tokenizer_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "tokenizer_class": "Qwen2Tokenizer",
+  "vocab_size": 151643,
+  "add_special_tokens": false,
+  "max_length": 4096,
+  "stride": 2048,
+  "record_count": 4358,
+  "reconstructed_text_characters": 1289979,
+  "reconstructed_text_sha256": "aca2f46735043bcfd0a44eca981d04627b9cdf74c4c9a04bf0856d04066f58fc",
+  "total_token_count": 298939,
+  "num_windows": 145,
+  "total_scored_tokens": 298938,
+  "expected_scored_tokens": 298938,
+  "prepared_date_utc": "2026-12-26T14:54:53.934854+00:00",
+  "library_versions": {
+    "python": "3.12.10",
+    "transformers": "5.27.1",
+    "huggingface_hub": "2.8.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "dataset_repository": "Salesforce/wikitext",
+  "configuration": "wikitext-2-raw-v1",
+  "split": "test",
+  "record_count": 4358,
+  "all_splits_record_counts": {
+    "test": 4358,
+    "train": 36718,
+    "validation": 3760
+  },
+  "download_date_utc": "2026-12-26T14:54:45.705227+00:00",
+  "dataset_features": {
+    "text": "Value('string')"
+  },
+  "library_versions": {
+    "python": "3.12.10",
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.8.0"
+  },
+  "output_file": "datasets/wikitext/test_original.jsonl"
+}

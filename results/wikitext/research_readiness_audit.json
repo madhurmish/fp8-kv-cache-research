@@ -1,0 +1,83 @@
+{
+  "audit_date_utc": "2026-12-26T15:03:00+00:00",
+  "final_status": "READY",
+  "dataset": {
+    "repository": "Salesforce/wikitext",
+    "configuration": "wikitext-2-raw-v1",
+    "split": "test",
+    "record_count": 4358,
+    "non_empty_records": 2891,
+    "empty_records": 1467,
+    "reconstructed_chars": 1289979,
+    "sha256": "aca2f46735043bcfd0a44eca981d04627b9cdf74c4c9a04bf0856d04066f58fc"
+  },
+  "tokenizer": {
+    "id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "class": "Qwen2Tokenizer",
+    "vocab_size": 151643,
+    "add_special_tokens": false,
+    "chat_template_applied": false,
+    "special_tokens_in_stream": 0,
+    "total_tokens": 298939
+  },
+  "windowing": {
+    "max_length": 4096,
+    "stride": 2048,
+    "num_windows": 145,
+    "total_scored_tokens": 298938,
+    "expected_scored_tokens": 298938,
+    "duplicates_count": 0,
+    "gaps_count": 0,
+    "exact_coverage_1_to_N_minus_1": true
+  },
+  "checks": [
+    {
+      "id": "task1_code_audit",
+      "name": "Preprocessing scripts match intended research methodology",
+      "status": "PASS",
+      "evidence": "Inspected common.py, download_wikitext.py, audit_wikitext.py, prepare_wikitext.py, verify_wikitext.py, and run_all.py. Exact original text is preserved; add_special_tokens=False is enforced; score_start is computed dynamically from prev_end - start; UTF-8 with newline='\\n' prevents Windows CRLF drift."
+    },
+    {
+      "id": "task2_original_dataset",
+      "name": "Original dataset matches Hugging Face Salesforce/wikitext (wikitext-2-raw-v1, test)",
+      "status": "PASS",
+      "evidence": "Loaded Hugging Face split directly and compared all 4,358 records in order against datasets/wikitext/test_original.jsonl: exact match (4358/4358), 2,891 non-empty, 1,467 blank retained, 1,289,979 chars, SHA-256 aca2f46735043bcfd0a44eca981d04627b9cdf74c4c9a04bf0856d04066f58fc."
+    },
+    {
+      "id": "task3_tokenizer_identity",
+      "name": "Tokenizer identity, revision, and absence of unintended special tokens",
+      "status": "PASS",
+      "evidence": "Re-tokenized test_text.txt with Qwen/Qwen2.5-7B-Instruct at revision a09a35458c702b33eeacc393d103063234e8bc28 (Qwen2Tokenizer, vocab_size=151643) using add_special_tokens=False: 298,939 tokens, 0 special token IDs in stream, no chat template applied."
+    },
+    {
+      "id": "task4_window_math",
+      "name": "Mathematical window reconstruction and exact target coverage",
+      "status": "PASS",
+      "evidence": "Independently verified all 145 windows (IDs 0..144). Window 0: [0, 4096), score_start=1, scored=4095. Window 144: [294912, 298939), len=4027, score_start=2048, scored=1979. Overlap=2048 for all windows 1..144. Covered positions equal exact range 1..298938 with 0 gaps and 0 duplicates."
+    },
+    {
+      "id": "task5_reproducibility",
+      "name": "Independent end-to-end reproducibility in isolated temp directory",
+      "status": "PASS",
+      "evidence": "Re-ran preparation into temporary directory from test_original.jsonl and pinned tokenizer revision. Identical token count (298,939), window count (145), every window input_ids/scoring metadata, test_text.txt SHA-256 (aca2f46735043bcfd0a44eca981d04627b9cdf74c4c9a04bf0856d04066f58fc), and test_windows.jsonl SHA-256 (498bdc909fe0609641873bd1264564b84ec368e63c7617edcb89b7ef8a5bd75a). Only timestamp fields differ."
+    },
+    {
+      "id": "task6_experiment_suitability",
+      "name": "Suitability for A/B/C/D FP8 KV-cache evaluation on Qwen2.5-7B-Instruct",
+      "status": "PASS",
+      "evidence": "wikitext-2-raw-v1 preserves raw casing/punctuation; 298,939 tokens is well-sized for controlled perplexity/cross-entropy/KL/top-1 comparison; sharable across A/B/C/D and no-adapter controls for Qwen2.5-7B-Instruct; strictly separate from BIRD LoRA training; not reusable for other model tokenizers."
+    },
+    {
+      "id": "task7_statistical_review",
+      "name": "Statistical independence and paired evaluation design",
+      "status": "PASS_WITH_NOTE",
+      "evidence": "Individual tokens are autocorrelated and test_original.jsonl records are lines/paragraphs rather than independent articles. Paired per-window comparisons are valid immediately; article-level bootstrap is not directly supported by test_windows.jsonl alone because document boundaries are not saved in the windowed file."
+    }
+  ],
+  "problems": [],
+  "corrections_required": [],
+  "optional_enhancements": [
+    "If article-level clustered bootstrap confidence intervals are desired during analysis, generate a separate auxiliary mapping from token/window indices to Wikipedia article boundaries using top-level headings in test_original.jsonl without modifying test_windows.jsonl."
+  ]
+}
